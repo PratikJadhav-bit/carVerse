@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarVerse - Explore the Future of Automotive</title>
+
+    <link rel="stylesheet" href="index.css">
+
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo" id="siteTitle">CarVerse</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#brands">Brands</a></li>
+            <li><a href="#catalog">Explore</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="neon-grid"></div>
+            <div class="floating-cars">
+                <div class="car-silhouette">🚗</div>
+                <div class="car-silhouette">🏎️</div>
+                <div class="car-silhouette">🚙</div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title" id="heroTitle">CarVerse</h1>
+            <p class="hero-subtitle" id="heroTagline">Explore the Future of Automotive</p>
+            <div class="search-container">
+                <input type="text" class="search-bar" id="searchBar" placeholder="Search any car or brand...">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="cta-buttons">
+                <button class="cta-btn cta-btn-primary" id="ctaExplore">Explore Cars</button>
+                <button class="cta-btn cta-btn-secondary" id="cta360">View in 360°</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="quotes-section">
+        <div class="quotes-slider">
+            <div class="quote-track" id="quoteTrack">
+                <div class="quote-item">
+                    <div class="quote-icon">💎</div>
+                    <p class="quote-text">"The car is the most singular of devices."</p>
+                    <p class="quote-author">— Ettore Bugatti</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">⚡</div>
+                    <p class="quote-text">"Electric cars aren't the future. They're the present."</p>
+                    <p class="quote-author">— Elon Musk</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">🏎️</div>
+                    <p class="quote-text">"Aerodynamics are for people who can't build engines."</p>
+                    <p class="quote-author">— Enzo Ferrari</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">🎯</div>
+                    <p class="quote-text">"Fast cars are my only vice."</p>
+                    <p class="quote-author">— Michael Bay</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">🌟</div>
+                    <p class="quote-text">"The best car safety device is a rear-view mirror with a cop in it."</p>
+                    <p class="quote-author">— Dudley Moore</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">🔥</div>
+                    <p class="quote-text">"Racing is life. Anything before or after is just waiting."</p>
+                    <p class="quote-author">— Steve McQueen</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">💎</div>
+                    <p class="quote-text">"The car is the most singular of devices."</p>
+                    <p class="quote-author">— Ettore Bugatti</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">⚡</div>
+                    <p class="quote-text">"Electric cars aren't the future. They're the present."</p>
+                    <p class="quote-author">— Elon Musk</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">🏎️</div>
+                    <p class="quote-text">"Aerodynamics are for people who can't build engines."</p>
+                    <p class="quote-author">— Enzo Ferrari</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">🎯</div>
+                    <p class="quote-text">"Fast cars are my only vice."</p>
+                    <p class="quote-author">— Michael Bay</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">🌟</div>
+                    <p class="quote-text">"The best car safety device is a rear-view mirror with a cop in it."</p>
+                    <p class="quote-author">— Dudley Moore</p>
+                </div>
+                <div class="quote-item">
+                    <div class="quote-icon">🔥</div>
+                    <p class="quote-text">"Racing is life. Anything before or after is just waiting."</p>
+                    <p class="quote-author">— Steve McQueen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brands-section" id="brands">
+        <h2 class="section-title">Featured Brands</h2>
+        <div class="brands-carousel" id="brandsCarousel">
+        </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+        <h2 class="section-title">Explore Our Collection</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="electric">Electric</button>
+            <button class="filter-btn" data-filter="sports">Sports</button>
+            <button class="filter-btn" data-filter="suv">SUV</button>
+            <button class="filter-btn" data-filter="sedan">Sedan</button>
+        </div>
+        <div class="car-grid" id="carGrid">
+        </div>
+    </section>
+
+    <div class="modal" id="carModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">×</span>
+            <div class="viewer-360" id="viewer360">
+                <div class="viewer-360-icon" id="viewer360Icon">🚗</div>
+                <div class="rotation-hint">Drag to rotate • 360° View</div>
+            </div>
+            <div class="detail-sections" id="detailSections">
+            </div>
+        </div>
+    </div>
+
+    <button class="wishlist-btn" id="wishlistBtn" aria-label="View Wishlist"> ❤️ <span class="wishlist-count" id="wishlistCount">0</span> </button>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">CarVerse</div>
+            <ul class="footer-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#terms">Terms</a></li>
+            </ul>
+            <div class="social-links">
+                <a href="#" class="social-icon" aria-label="Facebook">📘</a>
+                <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+                <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+            </div>
+        </div>
+        <div class="copyright" id="footerText">© 2024 CarVerse. All rights reserved.</div>
+    </footer>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Configuration and State
+        const defaultConfig = {
+            site_title: "CarVerse",
+            tagline: "Explore the Future of Automotive",
+            search_placeholder: "Search any car or brand...",
+            cta_explore: "Explore Cars",
+            cta_360: "View in 360°",
+            footer_text: "© 2024 CarVerse. All rights reserved.",
+            background_color: "#0a0a0f",
+            accent_color: "#00aeff",
+            highlight_color: "#ff006e",
+            text_color: "#ffffff",
+            secondary_text: "#b0b0b0",
+            font_family: "Orbitron",
+            font_size: 16
+        };
+
+        let wishlistCount = 0;
+        let currentFilter = 'all';
+        let rotation = 0;
+        let isDragging = false;
+        let startX = 0;
+
+        // Sample car data
+        const carDatabase = [{
+                id: 1,
+                name: "Model S Plaid",
+                brand: "Tesla",
+                type: "electric",
+                icon: "⚡",
+                image: "https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&h=600&fit=crop",
+                price: "$89,990",
+                specs: {
+                    engine: "Tri Motor Electric",
+                    horsepower: "1,020 HP",
+                    acceleration: "0-60 mph in 1.99s",
+                    range: "396 miles"
+                },
+                website: "https://www.tesla.com/models"
+            },
+            {
+                id: 2,
+                name: "911 Turbo S",
+                brand: "Porsche",
+                type: "sports",
+                icon: "🏎️",
+                image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=800&h=600&fit=crop",
+                price: "$207,000",
+                specs: {
+                    engine: "3.8L Twin-Turbo Flat-6",
+                    horsepower: "640 HP",
+                    acceleration: "0-60 mph in 2.6s",
+                    topSpeed: "205 mph"
+                },
+                website: "https://www.porsche.com/usa/models/911/"
+            },
+            {
+                id: 3,
+                name: "X7 M60i",
+                brand: "BMW",
+                type: "suv",
+                icon: "🚙",
+                image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=600&fit=crop",
+                price: "$105,000",
+                specs: {
+                    engine: "4.4L Twin-Turbo V8",
+                    horsepower: "523 HP",
+                    acceleration: "0-60 mph in 4.5s",
+                    seating: "7 Passengers"
+                },
+                website: "https://www.bmwusa.com/vehicles/x-models/x7/"
+            },
+            {
+                id: 4,
+                name: "S-Class",
+                brand: "Mercedes",
+                type: "sedan",
+                icon: "🚗",
+                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=600&fit=crop",
+                price: "$114,500",
+                specs: {
+                    engine: "3.0L Turbo I6 + Electric",
+                    horsepower: "429 HP",
+                    acceleration: "0-60 mph in 4.9s",
+                    features: "Level 3 Autonomous"
+                },
+                website: "https://www.mbusa.com/en/vehicles/class/s-class/sedan"
+            },
+            {
+                id: 5,
+                name: "Mustang Mach-E GT",
+                brand: "Ford",
+                type: "electric",
+                icon: "⚡",
+                image: "https://images.unsplash.com/photo-1612825173281-9a193378527e?w=800&h=600&fit=crop",
+                price: "$63,995",
+                specs: {
+                    engine: "Dual Motor Electric",
+                    horsepower: "480 HP",
+                    acceleration: "0-60 mph in 3.5s",
+                    range: "270 miles"
+                },
+                website: "https://www.ford.com/suvs/mach-e/"
+            },
+            {
+                id: 6,
+                name: "Corvette Z06",
+                brand: "Chevrolet",
+                type: "sports",
+                icon: "🏎️",
+                image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&h=600&fit=crop",
+                price: "$106,395",
+                specs: {
+                    engine: "5.5L Flat-Plane V8",
+                    horsepower: "670 HP",
+                    acceleration: "0-60 mph in 2.6s",
+                    topSpeed: "195 mph"
+                },
+                website: "https://www.chevrolet.com/performance/corvette"
+            },
+            {
+                id: 7,
+                name: "Highlander Hybrid",
+                brand: "Toyota",
+                type: "suv",
+                icon: "🚙",
+                image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&h=600&fit=crop",
+                price: "$41,420",
+                specs: {
+                    engine: "2.5L Hybrid I4",
+                    horsepower: "243 HP",
+                    mpg: "36 MPG Combined",
+                    seating: "8 Passengers"
+                },
+                website: "https://www.toyota.com/highlander/"
+            },
+            {
+                id: 8,
+                name: "Accord Hybrid",
+                brand: "Honda",
+                type: "sedan",
+                icon: "🚗",
+                image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&h=600&fit=crop",
+                price: "$28,895",
+                specs: {
+                    engine: "2.0L Hybrid I4",
+                    horsepower: "204 HP",
+                    mpg: "48 MPG Combined",
+                    features: "Honda Sensing Suite"
+                },
+                website: "https://automobiles.honda.com/accord-hybrid"
+            }
+        ];
+
+        const brands = [{
+                name: "Tesla",
+                icon: "⚡",
+                filter: "electric"
+            },
+            {
+                name: "Porsche",
+                icon: "🏎️",
+                filter: "sports"
+            },
+            {
+                name: "BMW",
+                icon: "🔷",
+                filter: "suv"
+            },
+            {
+                name: "Mercedes",
+                icon: "⭐",
+                filter: "sedan"
+            },
+            {
+                name: "Ford",
+                icon: "🔵",
+                filter: "electric"
+            },
+            {
+                name: "Chevrolet",
+                icon: "🟡",
+                filter: "sports"
+            },
+            {
+                name: "Toyota",
+                icon: "🔺",
+                filter: "suv"
+            },
+            {
+                name: "Honda",
+                icon: "🔶",
+                filter: "sedan"
+            }
+        ];
+
+        // Element SDK Implementation
+        async function onConfigChange(config) {
+            const siteTitle = config.site_title || defaultConfig.site_title;
+            const tagline = config.tagline || defaultConfig.tagline;
+            const searchPlaceholder = config.search_placeholder || defaultConfig.search_placeholder;
+            const ctaExplore = config.cta_explore || defaultConfig.cta_explore;
+            const cta360 = config.cta_360 || defaultConfig.cta_360;
+            const footerText = config.footer_text || defaultConfig.footer_text;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+            const highlightColor = config.highlight_color || defaultConfig.highlight_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const secondaryText = config.secondary_text || defaultConfig.secondary_text;
+            const customFont = config.font_family || defaultConfig.font_family;
+            const fontSize = config.font_size || defaultConfig.font_size;
+
+            // Update text content
+            const siteTitleEl = document.getElementById('siteTitle');
+            const heroTitleEl = document.getElementById('heroTitle');
+            const heroTaglineEl = document.getElementById('heroTagline');
+            const searchBarEl = document.getElementById('searchBar');
+            const ctaExploreEl = document.getElementById('ctaExplore');
+            const cta360El = document.getElementById('cta360');
+            const footerTextEl = document.getElementById('footerText');
+
+            if (siteTitleEl) siteTitleEl.textContent = siteTitle;
+            if (heroTitleEl) heroTitleEl.textContent = siteTitle;
+            if (heroTaglineEl) heroTaglineEl.textContent = tagline;
+            if (searchBarEl) searchBarEl.placeholder = searchPlaceholder;
+            if (ctaExploreEl) ctaExploreEl.textContent = ctaExplore;
+            if (cta360El) cta360El.textContent = cta360;
+            if (footerTextEl) footerTextEl.textContent = footerText;
+
+            // Apply font
+            const fontStack = `${customFont}, Orbitron, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+            document.body.style.fontFamily = fontStack;
+
+            // Apply font sizes
+            if (heroTitleEl) heroTitleEl.style.fontSize = `${fontSize * 2.8}px`;
+            if (heroTaglineEl) heroTaglineEl.style.fontSize = `${fontSize * 0.94}px`;
+            document.querySelectorAll('.section-title').forEach(el => {
+                el.style.fontSize = `${fontSize * 1.56}px`;
+            });
+            document.querySelectorAll('.car-name').forEach(el => {
+                el.style.fontSize = `${fontSize * 0.81}px`;
+            });
+
+            // Apply colors
+            document.body.style.backgroundColor = backgroundColor;
+            document.body.style.color = textColor;
+
+            // Update accent colors
+            document.querySelectorAll('.nav-links a, .section-title, .car-brand, .social-icon').forEach(el => {
+                el.style.color = accentColor;
+            });
+
+            // Update highlight colors
+            document.querySelectorAll('.cta-btn-secondary').forEach(el => {
+                el.style.borderColor = highlightColor;
+                el.style.color = highlightColor;
+            });
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [{
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            if (window.elementSdk && window.elementSdk.config) {
+                                window.elementSdk.config.background_color = value;
+                                window.elementSdk.setConfig({
+                                    background_color: value
+                                });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            if (window.elementSdk && window.elementSdk.config) {
+                                window.elementSdk.config.accent_color = value;
+                                window.elementSdk.setConfig({
+                                    accent_color: value
+                                });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            if (window.elementSdk && window.elementSdk.config) {
+                                window.elementSdk.config.text_color = value;
+                                window.elementSdk.setConfig({
+                                    text_color: value
+                                });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.highlight_color || defaultConfig.highlight_color,
+                        set: (value) => {
+                            if (window.elementSdk && window.elementSdk.config) {
+                                window.elementSdk.config.highlight_color = value;
+                                window.elementSdk.setConfig({
+                                    highlight_color: value
+                                });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_text || defaultConfig.secondary_text,
+                        set: (value) => {
+                            if (window.elementSdk && window.elementSdk.config) {
+                                window.elementSdk.config.secondary_text = value;
+                                window.elementSdk.setConfig({
+                                    secondary_text: value
+                                });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        if (window.elementSdk && window.elementSdk.config) {
+                            window.elementSdk.config.font_family = value;
+                            window.elementSdk.setConfig({
+                                font_family: value
+                            });
+                        }
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (value) => {
+                        if (window.elementSdk && window.elementSdk.config) {
+                            window.elementSdk.config.font_size = value;
+                            window.elementSdk.setConfig({
+                                font_size: value
+                            });
+                        }
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["tagline", config.tagline || defaultConfig.tagline],
+                ["search_placeholder", config.search_placeholder || defaultConfig.search_placeholder],
+                ["cta_explore", config.cta_explore || defaultConfig.cta_explore],
+                ["cta_360", config.cta_360 || defaultConfig.cta_360],
+                ["footer_text", config.footer_text || defaultConfig.footer_text]
+            ]);
+        }
+
+        // Data SDK Implementation
+        const dataHandler = {
+            onDataChanged(data) {
+                wishlistCount = data.length;
+                const countEl = document.getElementById('wishlistCount');
+                if (countEl) {
+                    countEl.textContent = wishlistCount;
+                }
+            }
+        };
+
+        // Initialize SDKs
+        async function initializeSdks() {
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+                await onConfigChange(window.elementSdk.config);
+            }
+
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Failed to initialize Data SDK");
+                }
+            }
+        }
+
+        // UI Functions
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+        }
+
+        function renderBrands() {
+            const carousel = document.getElementById('brandsCarousel');
+            if (!carousel) return;
+
+            carousel.innerHTML = brands.map(brand => `
+                <div class="brand-card" data-filter="${brand.filter}">
+                    <div class="brand-logo">${brand.icon}</div>
+                    <div class="brand-name">${brand.name}</div>
+                </div>
+            `).join('');
+
+            // Add click handlers
+            carousel.querySelectorAll('.brand-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const filter = card.dataset.filter;
+                    filterCars(filter);
+                    document.querySelector(`[data-filter="${filter}"]`)?.classList.add('active');
+                    document.getElementById('catalog')?.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+
+        function renderCars(filter = 'all') {
+            const grid = document.getElementById('carGrid');
+            if (!grid) return;
+
+            const filteredCars = filter === 'all' ?
+                carDatabase :
+                carDatabase.filter(car => car.type === filter);
+
+            grid.innerHTML = filteredCars.map(car => `
+                <div class="car-card" data-car-id="${car.id}">
+                    <div class="car-image">
+                        <img src="${car.image}" alt="${car.brand} ${car.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'font-size: 5rem; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;\\'>${car.icon}</div>'">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-brand">${car.brand}</div>
+                        <div class="car-name">${car.name}</div>
+                        <div class="car-type">${car.type.toUpperCase()}</div>
+                        <div class="car-price">${car.price}</div>
+                        <button class="view-360-btn">View in 360°</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add click handlers
+            grid.querySelectorAll('.car-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('view-360-btn')) {
+                        const carId = parseInt(card.dataset.carId);
+                        openCarDetail(carId);
+                    }
+                });
+
+                const btn = card.querySelector('.view-360-btn');
+                btn?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const carId = parseInt(card.dataset.carId);
+                    openCarDetail(carId);
+                });
+            });
+        }
+
+        function filterCars(filter) {
+            currentFilter = filter;
+            renderCars(filter);
+
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filter);
+            });
+        }
+
+        function openCarDetail(carId) {
+            const car = carDatabase.find(c => c.id === carId);
+            if (!car) return;
+
+            const modal = document.getElementById('carModal');
+            const detailSections = document.getElementById('detailSections');
+            const viewer360 = document.getElementById('viewer360');
+
+            if (viewer360) {
+                viewer360.innerHTML = `
+                    <img src="${car.image}" 
+                         alt="${car.brand} ${car.name} 360° View" 
+                         class="viewer-360-image" 
+                         id="viewer360Image"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'viewer-360-icon\\' id=\\'viewer360Icon\\'>${car.icon}</div><div class=\\'rotation-hint\\'>Drag to rotate • 360° View</div>';">
+                    <div class="rotation-hint">Drag to rotate • 360° View</div>
+                `;
+            }
+
+            if (detailSections) {
+                detailSections.innerHTML = `
+                    <div class="detail-section">
+                        <h3>🚗 ${car.brand} ${car.name}</h3>
+                        <p style="font-size: 1.1rem; color: #b0b0b0; margin-bottom: 1rem;">
+                            ${car.type.toUpperCase()} • ${car.price}
+                        </p>
+                    </div>
+                    <div class="detail-section">
+                        <h3>📊 Specifications</h3>
+                        <div class="specs-grid">
+                            ${Object.entries(car.specs).map(([key, value]) => `
+                                <div class="spec-item">
+                                    <div class="spec-label">${key.replace(/([A-Z])/g, ' $1').trim()}</div>
+                                    <div class="spec-value">${value}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <button class="official-link-btn" onclick="window.open('${car.website}', '_blank', 'noopener noreferrer')">
+                        🌐 Visit ${car.brand} Official Website
+                    </button>
+                `;
+            }
+
+            if (modal) {
+                modal.classList.add('active');
+            }
+        }
+
+        function closeCarDetail() {
+            const modal = document.getElementById('carModal');
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        async function addToWishlist(carId) {
+            if (!window.dataSdk) return;
+
+            if (wishlistCount >= 999) {
+                showToast("Wishlist limit reached (999 items)");
+                return;
+            }
+
+            const car = carDatabase.find(c => c.id === carId);
+            if (!car) return;
+
+            const result = await window.dataSdk.create({
+                id: `wishlist_${Date.now()}`,
+                car_name: car.name,
+                brand: car.brand,
+                type: car.type,
+                timestamp: new Date().toISOString()
+            });
+
+            if (result.isOk) {
+                showToast(`${car.name} added to wishlist!`);
+            } else {
+                showToast("Failed to add to wishlist");
+            }
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeSdks();
+            renderBrands();
+            renderCars();
+
+            // Close modal
+            const closeBtn = document.getElementById('closeModal');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeCarDetail);
+            }
+
+            // Modal backdrop click
+            const modal = document.getElementById('carModal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeCarDetail();
+                });
+            }
+
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterCars(btn.dataset.filter);
+                });
+            });
+
+            // CTA buttons
+            const ctaExplore = document.getElementById('ctaExplore');
+            if (ctaExplore) {
+                ctaExplore.addEventListener('click', () => {
+                    document.getElementById('catalog')?.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            const cta360 = document.getElementById('cta360');
+            if (cta360) {
+                cta360.addEventListener('click', () => {
+                    const firstCar = carDatabase[0];
+                    if (firstCar) openCarDetail(firstCar.id);
+                });
+            }
+
+            // Search functionality
+            const searchBar = document.getElementById('searchBar');
+            if (searchBar) {
+                searchBar.addEventListener('input', (e) => {
+                    const query = e.target.value.toLowerCase();
+                    if (query.length < 2) {
+                        renderCars(currentFilter);
+                        return;
+                    }
+
+                    const results = carDatabase.filter(car =>
+                        car.name.toLowerCase().includes(query) ||
+                        car.brand.toLowerCase().includes(query)
+                    );
+
+                    const grid = document.getElementById('carGrid');
+                    if (grid) {
+                        grid.innerHTML = results.map(car => `
+                            <div class="car-card" data-car-id="${car.id}">
+                                <div class="car-image">
+                                    <img src="${car.image}" alt="${car.brand} ${car.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'font-size: 5rem; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;\\'>${car.icon}</div>'">
+                                </div>
+                                <div class="car-info">
+                                    <div class="car-brand">${car.brand}</div>
+                                    <div class="car-name">${car.name}</div>
+                                    <div class="car-type">${car.type.toUpperCase()}</div>
+                                    <div class="car-price">${car.price}</div>
+                                    <button class="view-360-btn">View in 360°</button>
+                                </div>
+                            </div>
+                        `).join('');
+
+                        grid.querySelectorAll('.car-card').forEach(card => {
+                            card.addEventListener('click', () => {
+                                const carId = parseInt(card.dataset.carId);
+                                openCarDetail(carId);
+                            });
+                        });
+                    }
+                });
+            }
+
+            // 360 viewer drag functionality - updated dynamically when modal opens
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('view-360-btn') || e.target.closest('.car-card')) {
+                    setTimeout(() => {
+                        const viewer = document.getElementById('viewer360');
+                        const viewerImage = document.getElementById('viewer360Image');
+
+                        if (viewer) {
+                            let localRotation = 0;
+                            let localIsDragging = false;
+                            let localStartX = 0;
+
+                            const handleMouseDown = (e) => {
+                                localIsDragging = true;
+                                localStartX = e.clientX;
+                            };
+
+                            const handleMouseMove = (e) => {
+                                if (!localIsDragging) return;
+                                const deltaX = e.clientX - localStartX;
+                                localRotation += deltaX * 0.3;
+                                if (viewerImage) {
+                                    viewerImage.style.transform = `rotateY(${localRotation}deg) scale(1.1)`;
+                                }
+                                localStartX = e.clientX;
+                            };
+
+                            const handleMouseUp = () => {
+                                localIsDragging = false;
+                            };
+
+                            const handleTouchStart = (e) => {
+                                localIsDragging = true;
+                                localStartX = e.touches[0].clientX;
+                            };
+
+                            const handleTouchMove = (e) => {
+                                if (!localIsDragging) return;
+                                const deltaX = e.touches[0].clientX - localStartX;
+                                localRotation += deltaX * 0.3;
+                                if (viewerImage) {
+                                    viewerImage.style.transform = `rotateY(${localRotation}deg) scale(1.1)`;
+                                }
+                                localStartX = e.touches[0].clientX;
+                            };
+
+                            viewer.addEventListener('mousedown', handleMouseDown);
+                            viewer.addEventListener('mousemove', handleMouseMove);
+                            viewer.addEventListener('mouseup', handleMouseUp);
+                            viewer.addEventListener('mouseleave', handleMouseUp);
+                            viewer.addEventListener('touchstart', handleTouchStart);
+                            viewer.addEventListener('touchmove', handleTouchMove);
+                            viewer.addEventListener('touchend', handleMouseUp);
+                        }
+                    }, 100);
+                }
+            });
+
+            // Wishlist button
+            const wishlistBtn = document.getElementById('wishlistBtn');
+            if (wishlistBtn) {
+                wishlistBtn.addEventListener('click', () => {
+                    showToast(`You have ${wishlistCount} cars in your wishlist`);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
